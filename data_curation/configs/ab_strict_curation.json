@@ -1,0 +1,41 @@
+{
+  "seed": 42,
+  "per_source": 1000,
+  "normalization": "NFC/LF/strip; NFKC/casefold/whitespace for prompt dedup",
+  "dataset_source": "allenai/tulu-3-sft-mixture",
+  "revision": null,
+  "input_statistics": {
+    "robots_seen": 9485,
+    "robots_structure_rejected": 780,
+    "persona_seen": 29962,
+    "persona_provisional_excluded": 74
+  },
+  "audit_statuses": {
+    "unknown_no_rule": 22448,
+    "passed_checked_constraints": 3577,
+    "review_needed": 1700,
+    "unknown_scoped_rule": 1294,
+    "flagged": 943
+  },
+  "excluded_provisional_candidate_count": 74,
+  "audit_sha256": "1be03f54e5f84bb2eeeda0090c6b0e6160cb2b0b16683d9af94a82ff4684b9af",
+  "candidate_sha256": "f3c6869018500c11ac68630b629fafcce4035bd44952e80a973bce28cbb03876",
+  "rows": 2000,
+  "source_counts": {
+    "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": 1000,
+    "ai2-adapt-dev/no_robots_converted": 1000
+  },
+  "persona_status_counts": {
+    "passed_checked_constraints": 700,
+    "unknown_no_rule": 288,
+    "unknown_scoped_rule": 12
+  },
+  "sha256": "3aa2bfb43382681f4713b941f52977207fc6b8e3fb8ca41e90fcedac7fa6ab5c",
+  "manifest_entry": {
+    "task": "instruction",
+    "file": "instruction.jsonl",
+    "source": "allenai/tulu-3-sft-mixture",
+    "split": "train"
+  },
+  "policy": "PASS-enriched: remove provisional candidates and all flagged/review_needed; exact PASS quota plus UNKNOWN. Reuse A examples where quotas permit."
+}

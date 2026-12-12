@@ -1,0 +1,94 @@
+{
+  "seed": 42,
+  "per_source": 1000,
+  "normalization": "NFC/LF/strip; NFKC/casefold/whitespace for prompt dedup",
+  "dataset_source": "allenai/tulu-3-sft-mixture",
+  "revision": null,
+  "input_statistics": {
+    "robots_seen": 9485,
+    "robots_structure_rejected": 780,
+    "persona_seen": 29962,
+    "persona_provisional_excluded": 74
+  },
+  "audit_statuses": {
+    "unknown_no_rule": 22448,
+    "passed_checked_constraints": 3577,
+    "review_needed": 1700,
+    "unknown_scoped_rule": 1294,
+    "flagged": 943
+  },
+  "excluded_provisional_candidate_count": 74,
+  "audit_sha256": "1be03f54e5f84bb2eeeda0090c6b0e6160cb2b0b16683d9af94a82ff4684b9af",
+  "candidate_sha256": "f3c6869018500c11ac68630b629fafcce4035bd44952e80a973bce28cbb03876",
+  "groups": {
+    "group_a": {
+      "rows": 2000,
+      "source_counts": {
+        "ai2-adapt-dev/no_robots_converted": 1000,
+        "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": 1000
+      },
+      "persona_status_counts": {
+        "unknown_no_rule": 745,
+        "flagged": 31,
+        "passed_checked_constraints": 120,
+        "review_needed": 61,
+        "unknown_scoped_rule": 43
+      },
+      "sha256": "9a41e45b4f55f0c994d774520676d6d8ac9a183e96d435b225888b1d3d052e05",
+      "manifest_entry": {
+        "task": "instruction",
+        "file": "instruction.jsonl",
+        "source": "allenai/tulu-3-sft-mixture",
+        "split": "train"
+      },
+      "policy": "Conservative random: remove provisional candidate IDs; retain remaining audit statuses."
+    },
+    "group_b": {
+      "rows": 2000,
+      "source_counts": {
+        "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": 1000,
+        "ai2-adapt-dev/no_robots_converted": 1000
+      },
+      "persona_status_counts": {
+        "passed_checked_constraints": 700,
+        "unknown_no_rule": 288,
+        "unknown_scoped_rule": 12
+      },
+      "sha256": "3aa2bfb43382681f4713b941f52977207fc6b8e3fb8ca41e90fcedac7fa6ab5c",
+      "manifest_entry": {
+        "task": "instruction",
+        "file": "instruction.jsonl",
+        "source": "allenai/tulu-3-sft-mixture",
+        "split": "train"
+      },
+      "policy": "PASS-enriched: remove provisional candidates and all flagged/review_needed; exact PASS quota plus UNKNOWN. Reuse A examples where quotas permit."
+    }
+  },
+  "shared_no_robots": 1000,
+  "shared_persona": 420,
+  "different_persona_per_group": 580,
+  "target_persona_pass_fraction_b": 0.7,
+  "training_recommendation": {
+    "base_model": "Qwen/Qwen3.5-9B-Base",
+    "samples_per_task": 2000,
+    "math_samples": 2000,
+    "code_samples": 2000,
+    "total_samples_per_group": 6000,
+    "rank": 32,
+    "learning_rate": 0.0001,
+    "batch_size": 12,
+    "epochs": 1,
+    "max_length": 4096,
+    "seed": 42,
+    "renderer": "role_colon"
+  },
+  "limitations": [
+    "Neither group was benchmark-screened or renderer-tokenized here.",
+    "Do not train until preflight confirms exact per-task counts and the same actual No Robots/math/code IDs. The trainer truncates every task to the smallest usable task.",
+    "A/B differ in joint selection policy (PASS enrichment and treatment of flags/review), not just quality; constraint type and length can vary.",
+    "PASS is partial evidence, not complete quality. Candidate exclusion is provisional. No raw records deleted.",
+    "The audit joins use source, row position and IDs, not a hash of original prompt/response; use the unchanged audited input.",
+    "No input or assistant-token matching performed. Compare actual training token counts.",
+    "Dataset revision must come from original download provenance."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "source": "allenai/tulu-3-sft-mixture",
+  "split": "train",
+  "revision": null,
+  "seed": 42,
+  "audit_sha256": "1be03f54e5f84bb2eeeda0090c6b0e6160cb2b0b16683d9af94a82ff4684b9af",
+  "candidate_sha256": "f3c6869018500c11ac68630b629fafcce4035bd44952e80a973bce28cbb03876",
+  "benchmark_screened": true,
+  "benchmark_sources_for_exclusion_only": [
+    {
+      "source": "google/IFEval",
+      "config": "default",
+      "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+      "rows": {
+        "train": 541
+      }
+    },
+    {
+      "source": "HuggingFaceH4/MATH-500",
+      "config": "default",
+      "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "rows": {
+        "test": 500
+      }
+    },
+    {
+      "source": "google-research-datasets/mbpp",
+      "config": "full",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "rows": {
+        "train": 374,
+        "test": 500,
+        "validation": 90,
+        "prompt": 10
+      }
+    },
+    {
+      "source": "google-research-datasets/mbpp",
+      "config": "sanitized",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "rows": {
+        "train": 120,
+        "test": 257,
+        "validation": 43,
+        "prompt": 7
+      }
+    }
+  ],
+  "benchmark_unique_prompts": 2245,
+  "statistics": {
+    "robots_seen": 9485,
+    "robots_structure_rejected": 780,
+    "persona_seen": 29962,
+    "persona_excluded_review_needed": 1700,
+    "persona_excluded_flagged": 943
+  },
+  "maximal_exact_ratio_blocks": 511,
+  "outputs": {
+    "instruction_strict_pool.jsonl": {
+      "rows": 36024,
+      "sha256": "78657afef233dfd267370c82b7b5e10d7da013ba647802f3bcfeaa477bbc549b",
+      "counts": {
+        "pass": 3577,
+        "unknown": 23742,
+        "robots": 8705
+      }
+    },
+    "instruction_strict.jsonl": {
+      "rows": 10220,
+      "sha256": "dbc0dfb86db326fe0ca1453f995accdbe06c4dd3455ac34cf9f403db748e5e34",
+      "counts": {
+        "robots": 5110,
+        "pass": 3577,
+        "unknown": 1533
+      }
+    }
+  },
+  "limitations": [
+    "Only No Robots and Persona IF are included, not the entire Tulu-3 mixture.",
+    "PASS reflects checked constraints only; UNKNOWN is unverified.",
+    "Full pool does not preserve experimental PASS fraction.",
+    "Benchmark screen checks normalized full prompt substrings in user prompts; paraphrases or other contamination may remain.",
+    "Audit join uses ID/source/position, not raw text hashes; original audited input must be unchanged.",
+    "No renderer token checks or final multi-task screening performed. Original dataset revision must be verified."
+  ]
+}

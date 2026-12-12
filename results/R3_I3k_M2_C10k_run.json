@@ -1,0 +1,44 @@
+{
+  "config": {
+    "name": "R3_I3k_M2_C10k",
+    "seed": 42,
+    "instruction_n": 3000,
+    "math_n": 0,
+    "math_repeat": 2,
+    "code_n": 10000,
+    "batch_size": 32,
+    "lr": 0.0002,
+    "schedule": "linear",
+    "rank": 32,
+    "model": "Qwen/Qwen3.5-9B-Base",
+    "renderer": "role_colon"
+  },
+  "mixture": {
+    "instruction": {
+      "rows": 3000,
+      "unique_rows": 3000,
+      "tokens": 934461,
+      "token_share": 0.1161
+    },
+    "math": {
+      "rows": 14854,
+      "unique_rows": 7427,
+      "tokens": 2691914,
+      "token_share": 0.3346
+    },
+    "code": {
+      "rows": 10000,
+      "unique_rows": 10000,
+      "tokens": 4418983,
+      "token_share": 0.5493
+    }
+  },
+  "total_tokens": 8045358,
+  "steps": 871,
+  "estimated_usd": 11.77,
+  "status": "completed",
+  "completed_steps": 871,
+  "last_state_path": "tinker://82c7b96c-686b-5edb-94dc-3048587ceef9:train:0/weights/R3_I3k_M2_C10k-step800",
+  "last_state_step": 800,
+  "checkpoint_path": "tinker://82c7b96c-686b-5edb-94dc-3048587ceef9:train:0/sampler_weights/R3_I3k_M2_C10k-final"
+}

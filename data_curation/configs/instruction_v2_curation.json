@@ -1,0 +1,36 @@
+{
+  "manifest_entry": {
+    "task": "instruction",
+    "file": "instruction.jsonl",
+    "source": "allenai/tulu-3-sft-mixture",
+    "split": "train"
+  },
+  "seed": 42,
+  "requested_pool": {
+    "no_robots": 800,
+    "persona_if": 800
+  },
+  "selected_by_subset": {
+    "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": 800,
+    "ai2-adapt-dev/no_robots_converted": 800
+  },
+  "pool_size": 1600,
+  "input_statistics": {
+    "no_robots_seen": 9485,
+    "no_robots_structure_rejected": 780,
+    "persona_seen": 29962,
+    "persona_provisional_excluded": 74
+  },
+  "provisional_exclusion_enabled": true,
+  "excluded_candidate_ids": 74,
+  "reference_instruction": null,
+  "sha256": "01643163a33d7e7342f494cae4fa6ee4d6426ac51a2b6db8433f24d3c8f1a49b",
+  "candidate_file_sha256": "f3c6869018500c11ac68630b629fafcce4035bd44952e80a973bce28cbb03876",
+  "normalization": "NFC, LF, outer whitespace trimmed; single turn plus optional system; normalized user prompt dedup within exported pool",
+  "limitations": [
+    "Not a final training selection; trainer shuffles and screens again.",
+    "No benchmark screen or renderer token count performed here.",
+    "Source revision must be supplied from actual download provenance; do not invent it.",
+    "Provisional exclusions are not confirmed bad labels."
+  ]
+}
